@@ -3,7 +3,6 @@ import { Link, useNavigate } from "react-router";
 
 import { useAuth } from "./AuthContext";
 
-/** A form that allows users to register for a new account */
 export default function Register() {
   const { register } = useAuth();
   const navigate = useNavigate();
@@ -27,11 +26,11 @@ export default function Register() {
       <form action={onRegister}>
         <label>
           Username
-          <input type="text" name="username" />
+          <input type="text" name="username" autoComplete="username" required />
         </label>
         <label>
           Password
-          <input type="password" name="password" required />
+          <input type="password" name="password" autoComplete="new-password" required />
         </label>
         <button>Register</button>
         {error && <output>{error}</output>}

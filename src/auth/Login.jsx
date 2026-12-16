@@ -3,7 +3,6 @@ import { Link, useNavigate } from "react-router";
 
 import { useAuth } from "./AuthContext";
 
-/** A form that allows users to log into an existing account. */
 export default function Login() {
   const { login } = useAuth();
   const navigate = useNavigate();
@@ -27,13 +26,13 @@ export default function Login() {
       <form action={onLogin}>
         <label>
           Username
-          <input type="username" name="username" required />
+          <input type="text" name="username" autoComplete="username" required />
         </label>
         <label>
           Password
-          <input type="password" name="password" required />
+          <input type="password" name="password" autoComplete="current-password" required />
         </label>
-        <button>Login</button>
+        <button>Log in</button>
         {error && <output>{error}</output>}
       </form>
       <Link to="/register">Need an account? Register here.</Link>
