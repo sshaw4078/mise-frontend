@@ -127,7 +127,6 @@ output {
   align-items: end;
 }
 
-/* Recipe cards */
 .recipe-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -202,4 +201,70 @@ output {
 
 button.danger {
   background: var(--color-error);
+}
+
+/* Recipe form */
+.recipe-form {
+  max-width: 760px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1rem;
+}
+
+fieldset {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+legend {
+  padding: 0 0.25rem;
+  font-weight: 600;
+}
+
+.ingredient-row {
+  display: grid;
+  grid-template-columns: 5.5rem 6rem 1fr 1fr auto;
+  gap: 0.5rem;
+}
+
+@media (max-width: 640px) {
+  .ingredient-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.tag-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+
+.tag-options label,
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 400;
+}
+
+button.secondary {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  justify-self: start;
+}
+
+button.secondary:hover {
+  background: var(--color-background);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
