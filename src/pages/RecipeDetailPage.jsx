@@ -4,6 +4,7 @@ import { Link, useNavigate, useParams } from "react-router";
 import { apiFetch } from "../api/client";
 import { useAuth } from "../auth/AuthContext";
 import TagList from "../components/TagList";
+import FavoriteButton from "../components/FavoriteButton";
 
 /** Shows one recipe in full. Its author also gets Edit and Delete buttons. */
 export default function RecipeDetailPage() {
@@ -48,6 +49,7 @@ export default function RecipeDetailPage() {
       <h1>{recipe.title}</h1>
       <p className="recipe-meta">{details.join(" · ")}</p>
       <TagList tags={recipe.tags} />
+      <FavoriteButton recipeId={recipe.id} />
       {recipe.description && <p>{recipe.description}</p>}
 
       {isOwner && (
