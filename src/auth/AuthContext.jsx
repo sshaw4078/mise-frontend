@@ -1,44 +1,38 @@
 import { createContext, useContext, useEffect, useState } from "react";
 
-const API = import.meta.env.VITE_API;
+import { apiFetch } from "../api/client";
 
 const AuthContext = createContext();
 
 export function AuthProvider({ children }) {
   const [token, setToken] = useState(sessionStorage.getItem("token"));
+  const [currentUser, setCurrentUser] = useState(null);
 
   useEffect(() => {
-    if (token) sessionStorage.setItem("token", token);
+    if (!token) {
+      sessionStorage.removeItem("token");
+      setCurrentUser(null);
+      return;
+    }
+    sessionStorage.setItem("token", token);
+    apiFetch("/users/me", { token })
+      .then(setCurrentUser)
+      .catch(() => setToken(null));
   }, [token]);
 
   const register = async (credentials) => {
-    const response = await fetch(API + "/users/register", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(credentials),
-    });
-    const result = await response.text();
-    if (!response.ok) throw Error(result);
-    setToken(result);
+    const newToken = await apiFetch("/users/register", { method: "POST", body: credentials });
+    setToken(newToken);
   };
 
   const login = async (credentials) => {
-    const response = await fetch(API + "/users/login", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(credentials),
-    });
-    const result = await response.text();
-    if (!response.ok) throw Error(result);
-    setToken(result);
+    const newToken = await apiFetch("/users/login", { method: "POST", body: credentials });
+    setToken(newToken);
   };
 
-  const logout = () => {
-    setToken(null);
-    sessionStorage.removeItem("token");
-  };
+  const logout = () => setToken(null);
 
-  const value = { token, register, login, logout };
+  const value = { token, currentUser, register, login, logout };
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 

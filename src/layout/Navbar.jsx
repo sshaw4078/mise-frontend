@@ -3,7 +3,7 @@ import { NavLink, useNavigate } from "react-router";
 import { useAuth } from "../auth/AuthContext";
 
 export default function Navbar() {
-  const { token, logout } = useAuth();
+  const { token, currentUser, logout } = useAuth();
   const navigate = useNavigate();
 
   const onLogout = () => {
@@ -24,6 +24,7 @@ export default function Navbar() {
           <>
             <NavLink to="/recipes/new">New recipe</NavLink>
             <NavLink to="/my-recipes">My recipes</NavLink>
+            {currentUser && <span>Hi, {currentUser.username}</span>}
             <button onClick={onLogout}>Log out</button>
           </>
         ) : (
