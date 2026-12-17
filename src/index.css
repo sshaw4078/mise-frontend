@@ -175,7 +175,6 @@ output {
   border: 1px solid var(--color-border);
   border-radius: 999px;
 }
-\
 .recipe-detail section {
   margin-top: 2rem;
 }
