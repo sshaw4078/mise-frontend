@@ -1,11 +1,12 @@
+/* Theme colors and base settings: change a color here and the whole site updates */
 :root {
-  --color-background: #fffaf3;
+  --color-background: #faf7fb;
   --color-surface: #ffffff;
-  --color-text: #2b2420;
-  --color-muted: #6b5e55;
-  --color-accent: #b5452b;
-  --color-accent-dark: #8f3420;
-  --color-border: #e6dccf;
+  --color-text: #2a2230;
+  --color-muted: #625868;
+  --color-accent: #7a3b69;
+  --color-accent-dark: #5c2c4f;
+  --color-border: #e7dfe9;
   --color-error: #a32020;
   --radius: 8px;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -33,6 +34,23 @@ a {
   outline-offset: 2px;
 }
 
+/* Skip link: hidden until a keyboard user tabs to it */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  padding: 0.5rem 1rem;
+  background: var(--color-accent);
+  color: #ffffff;
+  border-radius: var(--radius);
+  z-index: 10;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Navbar */
 #navbar {
   display: flex;
   flex-wrap: wrap;
@@ -70,16 +88,22 @@ a {
   border-bottom-color: var(--color-accent);
 }
 
+/* Page content */
 main {
   max-width: 960px;
   margin: 0 auto;
   padding: 2rem 1.5rem;
 }
 
+main:focus {
+  outline: none;
+}
+
 h1 {
   margin-top: 0;
 }
 
+/* Buttons */
 button {
   font: inherit;
   padding: 0.5rem 1rem;
@@ -94,6 +118,40 @@ button:hover {
   background: var(--color-accent-dark);
 }
 
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button.secondary {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  justify-self: start;
+}
+
+button.secondary:hover {
+  background: var(--color-background);
+}
+
+button.danger {
+  background: var(--color-error);
+}
+
+.button {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius);
+  background: var(--color-accent);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--color-accent-dark);
+}
+
+/* Forms */
 form {
   display: grid;
   gap: 1rem;
@@ -121,12 +179,27 @@ output {
   color: var(--color-error);
 }
 
+fieldset {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+legend {
+  padding: 0 0.25rem;
+  font-weight: 600;
+}
+
+/* Browse filters */
 .filters {
   max-width: none;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   align-items: end;
 }
 
+/* Recipe cards */
 .recipe-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -159,6 +232,7 @@ output {
   font-size: 0.9rem;
 }
 
+/* Tags */
 .tag-list {
   display: flex;
   flex-wrap: wrap;
@@ -175,6 +249,8 @@ output {
   border: 1px solid var(--color-border);
   border-radius: 999px;
 }
+
+/* Recipe page */
 .recipe-detail section {
   margin-top: 2rem;
 }
@@ -185,23 +261,11 @@ output {
   margin-top: 1rem;
 }
 
-.button {
-  display: inline-block;
-  padding: 0.5rem 1rem;
-  border-radius: var(--radius);
-  background: var(--color-accent);
-  color: #ffffff;
-  text-decoration: none;
+.favorite-button {
+  margin-top: 1rem;
 }
 
-.button:hover {
-  background: var(--color-accent-dark);
-}
-
-button.danger {
-  background: var(--color-error);
-}
-
+/* Recipe form */
 .recipe-form {
   max-width: 760px;
 }
@@ -210,19 +274,6 @@ button.danger {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
   gap: 1rem;
-}
-
-fieldset {
-  display: grid;
-  gap: 0.75rem;
-  padding: 1rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-}
-
-legend {
-  padding: 0 0.25rem;
-  font-weight: 600;
 }
 
 .ingredient-row {
@@ -251,22 +302,7 @@ legend {
   font-weight: 400;
 }
 
-button.secondary {
-  background: var(--color-surface);
-  color: var(--color-text);
-  border: 1px solid var(--color-border);
-  justify-self: start;
-}
-
-button.secondary:hover {
-  background: var(--color-background);
-}
-
-button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
+/* My Recipes page */
 .page-header {
   display: flex;
   flex-wrap: wrap;
@@ -303,27 +339,4 @@ button:disabled {
 .tab.active {
   color: var(--color-accent);
   border-bottom-color: var(--color-accent);
-}
-
-.favorite-button {
-  margin-top: 1rem;
-}
-
-.skip-link {
-  position: absolute;
-  left: 1rem;
-  top: -3rem;
-  padding: 0.5rem 1rem;
-  background: var(--color-accent);
-  color: #ffffff;
-  border-radius: var(--radius);
-  z-index: 10;
-}
-
-.skip-link:focus {
-  top: 1rem;
-}
-
-main:focus {
-  outline: none;
 }
